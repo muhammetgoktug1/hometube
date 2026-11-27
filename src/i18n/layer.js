@@ -19,6 +19,9 @@ const DATA = [
   'nav a[href^="/channel/"] > :not([role="status"])', // sidebar: channel names and avatars (not the download spinner)
   'a[href^="/watch/"] h3', // video titles on cards
   'a[href^="/shorts/"] h3', // Short titles on cards
+  'a[href^="/music/"] h3', // music titles on cards (a search, a channel's Music tab)
+  'a[href^="/music/"] h3 + span', // the channel under a music card's title
+  "[data-track-name]", // the Music page: track titles and channels
   'a[href^="/watch/"] h3 + span', // the channel under a card's title
   "div > h1", // the watch page's video title, the channel page's name
   'a[href^="/channel/"] b', // the channel next to a video or a Short

@@ -41,8 +41,11 @@ const Home = () => {
   const channelName = (id) => channels.find((c) => c.id === id)?.name || "";
   // the Duplicates chip: only videos whose content is also in another one, related ones side by side
   const { only, videos: dupes } = useDupeStore();
-  // Shorts live in the Shorts player
-  const found = videos.filter((v) => !v.short && (!category || v.category === category) && matches(v, channelName(v.channel), query) && (!only || warns(dupes[v.id])));
+  // Shorts live in the Shorts player, music in Music (HOMETUBE_MUSIC); a search finds music too
+  const searching = !!query.trim() && !category && !only;
+  const found = videos.filter(
+    (v) => !v.short && (!v.music || searching) && (!category || v.category === category) && matches(v, channelName(v.channel), query) && (!only || warns(dupes[v.id])),
+  );
   // categories and search results stay newest first, as the server sends them
   const shown = only ? groupOrder(found, dupes) : !category && !query.trim() ? mixFeed(found, seed) : found;
   // HOMETUBE_PAGING: "All" draws only the unwatched videos, the channels taking turns; every view a page at a time

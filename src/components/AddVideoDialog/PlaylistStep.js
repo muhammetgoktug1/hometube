@@ -23,7 +23,7 @@ const NOT_A_PLAYLIST = "Paste a YouTube playlist link.";
 // video inside a playlist asks every time whether to add just that video or the whole playlist; a link the
 // server can't use leaves its reason in the dialog, which stays open for another link.
 // step: null, { reading }, { ask: answer } or { error, video }.
-export const usePlaylistStep = ({ url, category, addVideo, close }) => {
+export const usePlaylistStep = ({ url, category, addVideo, close, music }) => {
   const on = usePlaylistStore((state) => state.on);
   const [step, setStep] = useState(null);
   // the reading asked for last; an older answer arriving late (or after the link changed) is dropped
@@ -37,7 +37,7 @@ export const usePlaylistStep = ({ url, category, addVideo, close }) => {
   const openList = (answer) => {
     reset();
     close();
-    usePlaylistStore.getState().show(answer, category);
+    usePlaylistStore.getState().show(answer, category, music);
   };
 
   // true when the link is read as a playlist instead of added as a video

@@ -15,7 +15,7 @@ const DupeFilter = () => {
   const { only, setOnly, status, videos: dupes } = useDupeStore();
   const videos = useLibraryStore((state) => state.videos);
   const setCategory = useUiStore((state) => state.setCategory);
-  const count = videos.filter((v) => !v.short && warns(dupes[v.id])).length;
+  const count = videos.filter((v) => !v.short && !v.music && warns(dupes[v.id])).length;
   if (status !== "on" || !count) return null;
 
   const pick = () => {

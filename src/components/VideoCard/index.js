@@ -81,6 +81,11 @@ const VideoCard = ({ video, compact }) => {
         <div className={Styles.text}>
           <h3 title={video.title}>{video.title}</h3>
           <span>{channelName}</span>
+          {video.music && (
+            <span className={Styles.music} data-music-badge="">
+              <Icon name="music" size={14} /> Music
+            </span>
+          )}
           <span>
             Saved {timeAgo(video.savedAt)}
             {ready && !!video.size && ` · ${fmtBytes(video.size)}`}
@@ -115,9 +120,10 @@ const VideoCard = ({ video, compact }) => {
     </>
   );
 
-  // every card opens the video's page, so one that can't download can still be deleted or recategorized
+  // every card opens the video's page, so one that can't download can still be deleted or recategorized;
+  // a downloaded music track (HOMETUBE_MUSIC) plays in Music
   return (
-    <Link href={`/watch/${video.id}`} className={`${Styles.card} ${compact ? Styles.compact : ""}`}>
+    <Link href={video.music && ready ? `/music/${video.id}` : `/watch/${video.id}`} className={`${Styles.card} ${compact ? Styles.compact : ""}`}>
       {body}
     </Link>
   );

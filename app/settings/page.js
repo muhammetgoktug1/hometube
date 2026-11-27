@@ -5,6 +5,7 @@ import AppShell from "@/components/AppShell";
 import { KidsBlocked } from "@/components/Kids";
 
 // Partials
+import MusicQuality from "./partials/MusicQuality";
 import Profiles from "./partials/Profiles";
 import Storage from "./partials/Storage";
 
@@ -68,6 +69,8 @@ const Settings = () => {
                 </p>
               )}
             </section>
+
+            <MusicQuality />
 
             <section className={Styles.card}>
               <h2>Compatibility</h2>

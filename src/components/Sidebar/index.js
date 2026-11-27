@@ -17,6 +17,7 @@ import { useKids } from "@/hooks/useKids";
 
 // Store
 import useLibraryStore from "@/store/useLibraryStore";
+import useMusicStore from "@/store/useMusicStore";
 import useUiStore from "@/store/useUiStore";
 
 // Utils
@@ -35,6 +36,8 @@ const Sidebar = ({ overlay }) => {
   const [armed, setArmed] = useState("");
   // a kids profile can't delete or add categories: with none of its own, the section goes too
   const kids = useKids() === "locked";
+  // HOMETUBE_MUSIC: the Music page, next to Shorts
+  const music = useMusicStore((state) => state.on);
   // videos per category and per channel, counted in one pass
   const counts = videos.reduce((acc, v) => {
     acc[v.category] = (acc[v.category] || 0) + 1;
@@ -80,6 +83,12 @@ const Sidebar = ({ overlay }) => {
             <Icon name="shorts" size={22} />
             <span>Shorts</span>
           </Link>
+          {music && (
+            <Link href="/music" className={Styles.item} data-active={pathname.startsWith("/music")} onClick={closeSidebar} data-music-nav="">
+              <Icon name="music" size={22} />
+              <span>Music</span>
+            </Link>
+          )}
         </section>
 
         {(!!categories.length || !kids) && (

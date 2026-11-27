@@ -148,7 +148,7 @@ const Row = memo(function Row({ v, picked, estimate, onToggle }) {
 
 // The picker's content for one playlist:browse answer: mounted afresh for each, so the picks start from the
 // answer (every video that isn't saved and can be downloaded).
-const Picker = ({ answer, carried, titleId, close, done }) => {
+const Picker = ({ answer, carried, music, titleId, close, done }) => {
   const { categories, videos: library } = useLibraryStore();
   const { playlist, videos, truncated, hidden, limit, total } = answer;
   const fresh = useMemo(() => videos.filter(isFresh), [videos]);
@@ -218,7 +218,7 @@ const Picker = ({ answer, carried, titleId, close, done }) => {
     setBusy(true);
     setError("");
     const ids = chosen.map((v) => v.ytId);
-    getSocket().emit("playlist:download", { list: playlist.id, videos: ids, category }, (res) => {
+    getSocket().emit("playlist:download", { list: playlist.id, videos: ids, category, ...(music ? { music } : {}) }, (res) => {
       setBusy(false);
       if (res.error) {
         setAsking(false);
@@ -244,6 +244,14 @@ const Picker = ({ answer, carried, titleId, close, done }) => {
           <Icon name="close" size={20} />
         </button>
       </header>
+
+      {music && (
+        <div className={Styles.notices}>
+          <p className={Styles.notice} data-music-notice="">
+            <Icon name="music" size={18} /> {`Downloads as music at ${music.quality}p`}
+          </p>
+        </div>
+      )}
 
       {(truncated || hidden > 0) && (
         <div className={Styles.notices}>
@@ -365,7 +373,7 @@ const Result = ({ result, onDone }) => {
 // answer (usePlaylistStore.show); the picked videos are queued with playlist:download. Mounted by AppShell only
 // while the server offers playlists.
 const PlaylistImport = () => {
-  const { answer, seq, category, result, hide, done, clearResult } = usePlaylistStore();
+  const { answer, seq, category, music, result, hide, done, clearResult } = usePlaylistStore();
   const dialog = useRef();
   const titleId = useId();
 
@@ -388,7 +396,7 @@ const PlaylistImport = () => {
         onClick={(e) => e.target === dialog.current && close()}
         data-playlist-import
       >
-        {answer && <Picker key={seq} answer={answer} carried={category} titleId={titleId} close={close} done={done} />}
+        {answer && <Picker key={seq} answer={answer} carried={category} music={music} titleId={titleId} close={close} done={done} />}
       </dialog>
       {result && <Result result={result} onDone={clearResult} />}
     </>

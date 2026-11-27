@@ -40,7 +40,8 @@ const ShortsPage = () => {
   const feed = useRef();
   const current = useRef();
 
-  const shorts = videos.filter((v) => v.short && v.status === "ready");
+  // a Short added as music plays in Music
+  const shorts = videos.filter((v) => v.short && !v.music && v.status === "ready");
   const shortCategories = categories.filter((c) => shorts.some((v) => v.category === c.id));
   const byId = Object.fromEntries(shorts.map((v) => [v.id, v]));
   const list = order.ids.map((id) => byId[id]).filter(Boolean);

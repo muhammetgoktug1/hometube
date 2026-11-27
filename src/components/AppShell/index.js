@@ -11,6 +11,7 @@ import useCategoryEdit from "@/hooks/useCategoryEdit";
 import useDupes from "@/hooks/useDupes";
 import useKidsShell from "@/hooks/useKids";
 import useLibrarySync from "@/hooks/useLibrarySync";
+import useMusic from "@/hooks/useMusic";
 import usePaging from "@/hooks/usePaging";
 import usePlaylists from "@/hooks/usePlaylists";
 
@@ -29,6 +30,7 @@ const AppShell = ({ children, theater }) => {
   usePlaylists();
   usePaging();
   useCategoryEdit();
+  useMusic();
   // kids profiles: the parent lock and <html data-kids>; nothing without them
   useKidsShell();
   const sidebarToggled = useUiStore((state) => state.sidebarToggled);

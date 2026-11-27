@@ -40,18 +40,23 @@ const ChannelPage = () => {
   const saved = videos.filter((v) => v.channel === id);
   // queued, waiting or downloading: what "Stop downloads" takes off the queue
   const unfinished = saved.filter((v) => ["queued", "waiting", "downloading"].includes(v.status)).length;
-  const longs = saved.filter((v) => !v.short);
-  const shorts = saved.filter((v) => v.short);
+  // HOMETUBE_MUSIC: music has its own tab, out of the other two
+  const longs = saved.filter((v) => !v.short && !v.music);
+  const shorts = saved.filter((v) => v.short && !v.music);
+  const musics = saved.filter((v) => v.music);
   const [tab, setTab] = useState("videos");
   // a kids profile gets the channel without its buttons (the row goes with them)
   const kids = useKids() === "locked";
-  // a channel with only Shorts opens on them
-  const shown = shorts.length && (tab === "shorts" || !longs.length) ? "shorts" : "videos";
+  // a channel with only Shorts (or only music) opens on them
+  const tabs = { videos: longs, shorts, music: musics };
+  const shown = tabs[tab]?.length ? tab : Object.keys(tabs).find((name) => tabs[name].length) || "videos";
   // HOMETUBE_PAGING: a page of the tab at a time, each tab counted on its own
   const paging = usePagingStore((state) => state.on);
   const [moreVideos, showMoreVideos] = useMore(id);
   const [moreShorts, showMoreShorts] = useMore(id);
-  const [list, more, showMore] = shown === "shorts" ? [shorts, moreShorts, showMoreShorts] : [longs, moreVideos, showMoreVideos];
+  const [moreMusic, showMoreMusic] = useMore(id);
+  const [list, more, showMore] =
+    shown === "shorts" ? [shorts, moreShorts, showMoreShorts] : shown === "music" ? [musics, moreMusic, showMoreMusic] : [longs, moreVideos, showMoreVideos];
   const page = paging ? pageOf(list, more) : null;
 
   if (!channel) {
@@ -79,6 +84,7 @@ const ChannelPage = () => {
           <p>
             {longs.length} saved {longs.length === 1 ? "video" : "videos"}
             {!!shorts.length && ` · ${shorts.length} ${shorts.length === 1 ? "Short" : "Shorts"}`}
+            {!!musics.length && ` · ${musics.length} ${musics.length === 1 ? "track" : "tracks"}`}
           </p>
           {channel.url && !kids && (
             <div className={Styles.actions}>
@@ -113,12 +119,17 @@ const ChannelPage = () => {
             Shorts
           </button>
         )}
+        {!!musics.length && (
+          <button type="button" role="tab" aria-selected={shown === "music"} onClick={() => setTab("music")} data-music-tab="">
+            Music
+          </button>
+        )}
       </div>
 
       {shown === "shorts" ? (
         <ShortsGrid videos={page ? page.videos : shorts} shown={page?.videos.length} total={page?.total} />
       ) : (
-        <VideoGrid videos={page ? page.videos : longs} shown={page?.videos.length} total={page?.total} />
+        <VideoGrid videos={page ? page.videos : shown === "music" ? musics : longs} shown={page?.videos.length} total={page?.total} />
       )}
       {page?.left > 0 && <ShowMore where="channel" onClick={showMore} />}
     </AppShell>

@@ -13,6 +13,7 @@ import Icon from "@/components/Icon";
 // Partials
 import DeleteButton from "./partials/DeleteButton";
 import Description from "./partials/Description";
+import MusicMark from "./partials/MusicMark";
 import DupeNotice from "./partials/DupeNotice";
 import Player from "./partials/Player";
 import UpNext from "./partials/UpNext";
@@ -114,6 +115,9 @@ const Watch = () => {
                       </select>
                     </label>
                   )}
+                </GrownUp>
+                <GrownUp name="music-mark">
+                  <MusicMark video={video} />
                 </GrownUp>
                 <GrownUp name="youtube">
                   <a href={video.url} target="_blank" rel="noreferrer" className="btn">
