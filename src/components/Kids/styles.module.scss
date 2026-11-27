@@ -201,6 +201,9 @@
     justify-content: flex-end;
 
     > * { flex-shrink: 0; }
+
+    // the GitHub link in a smaller box, so a grown-up's end spills no further into the gap than the bar's own gap
+    [data-grownup="github"] { width: 26px; height: 26px; }
   }
 }
 

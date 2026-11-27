@@ -68,6 +68,11 @@ const TopBar = () => {
         <GrownUp name="add">
           <AddVideoDialog />
         </GrownUp>
+        <GrownUp name="github">
+          <a className={Styles.iconButton} href="https://github.com/yasaricli/hometube" target="_blank" rel="noreferrer" aria-label="HomeTube on GitHub" title="HomeTube on GitHub">
+            <Icon name="github" size={22} />
+          </a>
+        </GrownUp>
       </div>
     </header>
   );

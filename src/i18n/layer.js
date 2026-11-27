@@ -16,7 +16,7 @@ const DATA = [
   '[class*="_chips"] > button:not(:first-child)', // category chips after "All" (home, Shorts)
   '[class*="_upNextChips"] > button:nth-last-child(n+3)', // up next: the category chip, before "From …" and "All"
   "nav section > div > button > span", // sidebar: category names
-  'nav a[href^="/channel/"]', // sidebar: channel names
+  'nav a[href^="/channel/"] > :not([role="status"])', // sidebar: channel names and avatars (not the download spinner)
   'a[href^="/watch/"] h3', // video titles on cards
   'a[href^="/shorts/"] h3', // Short titles on cards
   'a[href^="/watch/"] h3 + span', // the channel under a card's title

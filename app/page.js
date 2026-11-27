@@ -81,7 +81,8 @@ const Home = () => {
         <p className={Styles.none}>{query ? `Nothing in your library matches "${query}".` : "No videos in this category yet."}</p>
       )}
 
-      {paged ? <VideoGrid videos={paged.videos} shown={paged.videos.length} total={paged.total} /> : <VideoGrid videos={shown} />}
+      {/* HOMETUBE_PAGING: the page cuts a page of 20 itself; without it, the grid loads more as you scroll (key: a new category or search starts again from the first page) */}
+      {paged ? <VideoGrid videos={paged.videos} shown={paged.videos.length} total={paged.total} /> : <VideoGrid key={`${category}|${query}`} videos={shown} />}
       {paged?.left > 0 && <ShowMore where="home" onClick={showMore} />}
     </AppShell>
   );
