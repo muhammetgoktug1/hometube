@@ -15,6 +15,7 @@ import { startProfiles } from "./lib/profiles.js";
 import { startPlaylists } from "./lib/playlists.js";
 import { startPaging } from "./lib/paging.js";
 import { startCategoryEdit } from "./lib/categories.js";
+import { startMusic, labelMusic } from "./lib/music.js";
 
 const dev = process.argv.includes("--dev");
 const app = next({ dev });
@@ -53,7 +54,8 @@ async function library() {
     Channel.find().sort({ name: 1 }).lean(),
     Category.find().sort(ORDER).lean(),
   ]);
-  return {
+  // with HOMETUBE_MUSIC, music: true on the music (lib/music.js)
+  return labelMusic({
     videos: videos.map(videoWire),
     // version: changes when the channel is refreshed, so the browser loads the new avatar
     channels: channels.map((c) => ({
@@ -66,7 +68,7 @@ async function library() {
       version: new Date(c.updatedAt).getTime(),
     })),
     categories: categories.map((c) => ({ id: String(c._id), name: c.name })),
-  };
+  });
 }
 
 async function writeAvatar(channel, src) {
@@ -393,6 +395,8 @@ const server = createServer((req, res) => {
   handle(req, res);
 });
 const io = new Server(server);
+// before the profiles: music looks at an add before their gate answers it
+startMusic(io, { changed: () => changed() });
 const profiles = startProfiles(io, { library, queueUploads, removeVideo });
 const categories = startCategoryEdit(io, { changed: () => changed() });
 const broadcast = wire(io);
